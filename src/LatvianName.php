@@ -198,7 +198,8 @@ class LatvianName
 
     private const WORD = '~[\p{L}\p{M}]+~u';
 
-    private const LATIN_WORD = '~^\p{Latin}+$~u';
+    /** A combining mark left after composing is unknown; newer PCRE counts some of them as Latin */
+    private const LATIN_WORD = '~^(?:\p{Latin}(?!\p{M}))+$~u';
 
     /**
      * @throws \InvalidArgumentException
